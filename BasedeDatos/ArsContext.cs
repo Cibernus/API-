@@ -21,6 +21,10 @@ namespace AbarrotesRS.BasedeDatos
 
         public virtual DbSet<UnidadCompraEntity> UnidadCompras { get; set; }
 
+        public virtual DbSet<EmpleadoEntity> Empleados { get; set; }
+        public virtual DbSet<PedidoEntity> Pedidos { get; set; }
+        public virtual DbSet<DetallePedidoEntity> DetallePedido { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -300,6 +304,158 @@ namespace AbarrotesRS.BasedeDatos
                     .HasForeignKey(pp => pp.claveProveedor)
                     .OnDelete(DeleteBehavior.Cascade);
             });
+
+            modelBuilder.Entity<EmpleadoEntity>(entity =>
+            {
+                entity.ToTable("Empleados"); // Nombre exacto de la tabla física
+
+                // Clave primaria
+                entity.HasKey(e => e.claveEmpleado);
+
+                // Mapeo de columnas
+                entity.Property(e => e.claveEmpleado)
+                    .HasColumnName("claveEmpleado")
+                    .HasColumnType("varchar(18)")
+                 .HasDefaultValueSql("generar_clave_empleado()");
+
+                entity.Property(e => e.nombre)
+                    .HasColumnName("nombre")
+                    .HasColumnType("varchar(50)")
+                    .IsRequired();
+
+                entity.Property(e => e.apellido_paterno)
+                    .HasColumnName("apellido_paterno")
+                    .HasColumnType("varchar(50)")
+                    .IsRequired();
+
+                entity.Property(e => e.apellido_materno)
+                    .HasColumnName("apellido_materno")
+                    .HasColumnType("varchar(50)");
+
+                entity.Property(e => e.telefono)
+                    .HasColumnName("telefono")
+                    .HasColumnType("varchar(15)")
+                    .IsRequired();
+
+                entity.Property(e => e.curp)
+                    .HasColumnName("curp")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.HasIndex(e => e.curp)
+                    .IsUnique(); // CURP debe ser único
+
+                entity.Property(e => e.estado)
+                    .HasColumnName("estado")
+                    .HasColumnType("boolean") // Booleano en SQL Server
+                    .IsRequired();
+            });
+
+            modelBuilder.Entity<PedidoEntity>(entity =>
+            {
+                entity.ToTable("Pedidos"); // Nombre exacto de la tabla física
+
+                // Clave primaria
+                entity.HasKey(p => p.ClavePedido);
+
+                // Mapeo de columnas
+                entity.Property(p => p.ClavePedido)
+                    .HasColumnName("clavePedido")
+                    .HasColumnType("varchar(18)")
+                     .HasDefaultValueSql("generar_clave_pedido()");
+
+                entity.Property(p => p.fecha_pedido)
+                    .HasColumnName("fecha_pedido")
+                    .HasColumnType("timestamp")
+                    .IsRequired();
+
+                entity.Property(p => p.estado)
+                    .HasColumnName("estado")
+                    .HasColumnType("varchar(20)")
+                    .IsRequired();
+
+                entity.Property(p => p.observaciones)
+                    .HasColumnName("observaciones")
+                    .HasColumnType("varchar(150)")
+                    .IsRequired();
+
+                entity.Property(p => p.ClaveEmpleado)
+                    .HasColumnName("claveEmpleado")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(p => p.tipo_pedido)
+                    .HasColumnName("tipo_pedido")
+                    .HasColumnType("varchar(20)") // si usas un enum en SQL, aquí lo representas como string
+                    .IsRequired();
+
+                entity.Property(p => p.ClaveProveedor)
+                    .HasColumnName("claveProveedor")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(p => p.total)
+                    .HasColumnName("total")
+                    .HasColumnType("numeric(18,2)")
+                    .HasDefaultValue(0)
+                    .IsRequired();
+
+                // Relaciones
+                entity.HasOne(p => p.Empleado)
+                    .WithMany(e => e.Pedidos) // Un empleado puede tener muchos pedidos
+                    .HasForeignKey(p => p.ClaveEmpleado)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(p => p.Proveedor)
+                    .WithMany(pr => pr.Pedidos) // Un proveedor puede tener muchos pedidos
+                    .HasForeignKey(p => p.ClaveProveedor)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<DetallePedidoEntity>(entity =>
+            {
+                entity.ToTable("DetallePedido"); // Nombre exacto de la tabla física
+
+                // Clave primaria compuesta
+                entity.HasKey(d => new { d.Clavepedido, d.Claveproducto });
+
+                // Mapeo de columnas
+                entity.Property(d => d.Clavepedido)
+                    .HasColumnName("clavePedido")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(d => d.Claveproducto)
+                    .HasColumnName("claveProducto")
+                    .HasColumnType("varchar(18)")
+                    .IsRequired();
+
+                entity.Property(d => d.cantidad)
+                    .HasColumnName("cantidad")
+                    .HasColumnType("numeric(18,2)")
+                    .IsRequired();
+
+                entity.Property(d => d.descripcion)
+                    .HasColumnName("descripcion")
+                    .HasColumnType("varchar(150)");
+
+                entity.Property(d => d.tipo_detalle)
+                    .HasColumnName("tipo_detalle")
+                    .HasColumnType("varchar(20)")
+                    .IsRequired();
+
+                // Relaciones
+                entity.HasOne(d => d.Pedido)
+                    .WithMany(p => p.Detalles) // Un pedido puede tener muchos detalles
+                    .HasForeignKey(d => d.Clavepedido)
+                    .OnDelete(DeleteBehavior.Cascade);
+
+                entity.HasOne(d => d.Producto)
+                    .WithMany(pr => pr.Detalles) // Un producto puede aparecer en muchos detalles
+                    .HasForeignKey(d => d.Claveproducto)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
 
 
 

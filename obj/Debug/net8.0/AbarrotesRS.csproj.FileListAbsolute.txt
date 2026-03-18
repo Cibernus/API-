@@ -130,5 +130,6 @@ C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\ne
 C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\AbarrotesRS.pdb
 C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\AbarrotesRS.genruntimeconfig.cache
 C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\ref\AbarrotesRS.dll
-C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\bin\Debug\net8.0\AbarrotesRS.staticwebassets.runtime.json
+C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\AbarrotesRS.sourcelink.json
+C:\Users\alexx\OneDrive\Desktop\AbarrotesRS\AbarrotesRS\AbarrotesRS\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

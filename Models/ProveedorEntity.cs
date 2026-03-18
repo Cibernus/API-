@@ -13,6 +13,7 @@
         public bool estado { get; set; } = true;
 
         public virtual ICollection<ProductoEntity> Productos { get; set; } = new List<ProductoEntity>();
+        public ICollection<PedidoEntity> Pedidos { get; set; }
     }
 
     public class EmpresaEntity
